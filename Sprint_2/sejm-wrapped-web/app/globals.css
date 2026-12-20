@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d0f1a;
+  --surface: #161a2c;
+  --surface-alt: #1d2238;
+  --surface-hover: #242a44;
+  --border: #262d48;
+  --text: #f4f6ff;
+  --muted: #8f98bf;
+  --pink: #ff5c8a;
+  --violet: #7c6bff;
+  --mint: #2fd6b4;
+  --amber: #f6b94e;
+  --red: #ff5e6c;
+  --blue: #5b9bff;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(1100px 520px at 85% -10%, rgba(124, 107, 255, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255, 92, 138, 0.1), transparent 60%),
+    radial-gradient(700px 480px at 110% 60%, rgba(47, 214, 180, 0.08), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Typografia / nagłówek ---------- */
+.app-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #f4f6ff, var(--pink) 55%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.app-subtitle {
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Pigułki przełącznika zakładek ---------- */
+.tabnav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(22, 26, 44, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.tab-pill {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+.tab-pill:hover {
+  color: var(--text);
+}
+.tab-pill.active {
+  color: #0d0f1a;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  box-shadow: 0 6px 20px rgba(255, 92, 138, 0.4);
+}
+
+/* ---------- Sekcje i karty ---------- */
+.section-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 56px 0 22px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(124, 107, 255, 0.22);
+}
+.section-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.section-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0d0f1a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--violet);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+/* Karta "Wrapped" z akcentowym paskiem u góry */
+.wrapped-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+  padding: 20px 18px 18px;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  animation: rise 0.45s ease both;
+}
+.wrapped-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent, var(--violet));
+}
+.card-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-accent, var(--muted));
+  margin-bottom: 8px;
+}
+.card-head {
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.card-bignum {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--card-accent, var(--text)), #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card-body {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+/* ---------- Animacje ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Graf ---------- */
+.graph-shell {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+.graph-canvas-wrap {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: radial-gradient(120% 120% at 50% 0%, #1a1f38, var(--surface) 70%);
+  overflow: hidden;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-line {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.detail-card {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+  padding: 20px;
+  animation: rise 0.3s ease both;
+}
+
+/* ---------- Tematy (identyczne karty jak zakładka 1) ---------- */
+.filter-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.filter-chip:hover {
+  color: var(--text);
+  border-color: var(--violet);
+}
+.filter-chip.active {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #0d0f1a;
+}
+
+/* Pasek przewijania */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Micro-interakcje ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  color: var(--text);
+  border-color: var(--violet);
+  background: var(--surface-hover);
+}
+.btn-primary {
+  color: #0d0f1a;
+  border: none;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+}
+.btn-primary:hover {
+  color: #0d0f1a;
+  filter: brightness(1.1);
+}
+
+.value-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(124, 107, 255, 0.16);
+  color: var(--violet);
+}
