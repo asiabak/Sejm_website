@@ -218,6 +218,17 @@ function Segmented<T extends string | number>({
 }
 
 export default function DemographicMapView() {
+  const [mounted, setMounted] = useState(false);
+  const [mountKey, setMountKey] = useState(0);
+
+  // Leaflet/MapContainer nie czyści się dobrze przy ponownym wejściu przez
+  // nawigację client-side (biały ekran). Montujemy mapę dopiero po pełnym
+  // załadowaniu klienta i wymuszamy świeży mount przy każdym wejściu.
+  useEffect(() => {
+    setMountKey((k) => k + 1);
+    setMounted(true);
+  }, []);
+
   const [sex, setSex] = useState<string>("ogol");
   const [age, setAge] = useState<string>("18_24");
   const [scope, setScope] = useState<number>(25);
@@ -462,19 +473,22 @@ export default function DemographicMapView() {
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="flex flex-col gap-2.5">
           <div className="h-[600px] overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)]">
-            <MapContainer
-              center={[52.07, 19.48]}
-              zoom={6}
-              preferCanvas
-              className="h-full w-full !bg-[#0e1222]"
-            >
-              <GeoJSON
-                ref={layerRef}
-                data={GEO}
-                style={style}
-                onEachFeature={onEachFeature}
-              />
-            </MapContainer>
+            {mounted && (
+              <MapContainer
+                key={mountKey}
+                center={[52.07, 19.48]}
+                zoom={6}
+                preferCanvas
+                className="h-full w-full !bg-[#0e1222]"
+              >
+                <GeoJSON
+                  ref={layerRef}
+                  data={GEO}
+                  style={style}
+                  onEachFeature={onEachFeature}
+                />
+              </MapContainer>
+            )}
           </div>
 
           {HAS_ALL_RESULTS && view !== "winner" && (
