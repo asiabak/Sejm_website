@@ -36,8 +36,6 @@ const allowedDevOrigins = Array.from(new Set([...localIPv4Addresses(), ...envOri
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   allowedDevOrigins,
   turbopack: {
     rules: {

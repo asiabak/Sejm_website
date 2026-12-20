@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import MapErrorBoundary from "@/components/MapErrorBoundary";
 
 const DemographicMapView = dynamic(
   () => import("@/components/DemographicMapView"),
@@ -15,5 +16,9 @@ const DemographicMapView = dynamic(
 );
 
 export default function AnalizyWyborczePage() {
-  return <DemographicMapView />;
+  return (
+    <MapErrorBoundary>
+      <DemographicMapView />
+    </MapErrorBoundary>
+  );
 }

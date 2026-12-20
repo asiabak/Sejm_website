@@ -82,6 +82,7 @@ function TopBarInner() {
             </Link>
             <Link
               href="/analizy-wyborcze"
+              prefetch={false}
               className={`tab-pill whitespace-nowrap ${isAnalyticsRoute ? "active" : ""}`}
             >
               Analizy wyborcze
