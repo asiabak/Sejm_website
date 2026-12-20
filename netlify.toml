@@ -1,0 +1,13 @@
+[build]
+  base = "Sprint_2/sejm-wrapped-web"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Zmienna wymagana przez zakładkę Q&A (LLM PCSS).
+# Wartość wstaw w: Netlify → Site settings → Environment variables
+# Zamiast trzymać klucz w repo (nigdy nie commituj .env ani kluczy!).
+# [build.environment]
+#   PCSS_API_KEY = "tutaj_wklej_klucz"
